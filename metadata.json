@@ -1,5 +1,8 @@
 {
   "name": "Shadow King Protocol — Social Media Production Suite",
   "description": "Platforma produkcyjna i analityczna do planowania kampanii, zarządzania pipeline'em wideo, harmonogramem publikacji oraz optymalizacji konwersji w kanałach społecznościowych.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

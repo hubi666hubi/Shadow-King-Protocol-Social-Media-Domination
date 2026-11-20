@@ -10,6 +10,49 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        function isExtensionOrMetaMaskError(msg, stack, filename) {
+          var combined = ((msg || '') + ' ' + (stack || '') + ' ' + (filename || '')).toLowerCase();
+          return (
+            combined.indexOf('metamask') !== -1 ||
+            combined.indexOf('chrome-extension://') !== -1 ||
+            combined.indexOf('moz-extension://') !== -1 ||
+            combined.indexOf('inpage.js') !== -1
+          );
+        }
+
+        window.addEventListener(
+          'error',
+          function (event) {
+            var msg = event && event.message ? String(event.message) : '';
+            var stack = event && event.error && event.error.stack ? String(event.error.stack) : '';
+            var file = event && event.filename ? String(event.filename) : '';
+            if (isExtensionOrMetaMaskError(msg, stack, file)) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              return false;
+            }
+          },
+          true
+        );
+
+        window.addEventListener(
+          'unhandledrejection',
+          function (event) {
+            var reason = event && event.reason;
+            var msg = reason && reason.message ? String(reason.message) : String(reason || '');
+            var stack = reason && reason.stack ? String(reason.stack) : '';
+            if (isExtensionOrMetaMaskError(msg, stack, '')) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              return false;
+            }
+          },
+          true
+        );
+      })();
+    </script>
   </head>
   <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-amber-500/20 selection:text-amber-600 dark:selection:text-amber-400">
     <div id="root"></div>
